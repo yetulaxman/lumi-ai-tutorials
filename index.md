@@ -35,7 +35,17 @@ author: CSC Training
 {% endif %}
 {% endfor %}
 
-## 4. LLMs for life sciences
+## 4.protein folding applications
+### Slides:  Introduction to Image analysis
+
+###  Tutorials and exercises
+{% for hands-on in items %}
+{% if hands-on.topic == 'prot' %}
+1. [{{ hands-on.title }}]({{ hands-on.url | relative_url }})
+{% endif %}
+{% endfor %}
+
+## 5. LLMs for life sciences
 ### Slides:  Introduction to Image analysis
 
 ###  Tutorials and exercises
@@ -44,3 +54,4 @@ author: CSC Training
 1. [{{ hands-on.title }}]({{ hands-on.url | relative_url }})
 {% endif %}
 {% endfor %}
+
