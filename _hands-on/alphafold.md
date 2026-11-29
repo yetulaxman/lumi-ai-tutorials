@@ -1,5 +1,5 @@
 ---
-topic: llms
+topic: prot
 title: Tutorial1 - Interactive visualisation for protein fold analysis
 ---
 # Tutorial: Running AlphaFold2 with a Reduced Database on LUMI
