@@ -52,7 +52,7 @@ alphafold2-amd-gpu_rocm6.1.1.sif
 
 # Step 2: Download the Reduced AlphaFold Database
 
-The reduced AlphaFold database was downloaded on **March 26, 2026** using the official AlphaFold download script included in the AlphaFold repository. Navigate to the AlphaFold scripts directory and run:
+The reduced AlphaFold database can be downloaded using the official AlphaFold download script included in the AlphaFold repository. Navigate to the AlphaFold scripts directory and run:
 
 ```bash
 ./download_all_data.sh \
@@ -174,14 +174,3 @@ Results are written to:
 /scratch/project_xxxx/$USER/alphafold2/output2/<SLURM_JOB_ID>
 ```
 
-In this tutorial you learned *ow to:
-
-1. Build the AlphaFold2 RO*m container image.
-2. Download the*AlphaFold reduced database.
-3. Pre*are an input FASTA file.
-4. Create*a Slurm batch script.
-5. Launch Al*haFold2 on LUMI GPUs.
-6. Monitor e*ecution.
-7. Analyze the generated *rotein structure predictions.
-
-Thi* workflow provides a lightweight a*d reproducible AlphaFold2 deployment suitable for training, testing, and production-scale protein structure prediction on LUMI.
