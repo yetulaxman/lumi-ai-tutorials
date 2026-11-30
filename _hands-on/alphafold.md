@@ -13,7 +13,7 @@ This tutorial demonstrates how to run AlphaFold2 on LUMI using:
 - Singularity/Apptainer containers
 - GPU-accelerated structure prediction and relaxation
 
-The reduced database setup substantially decreases storage requirements compared to the full AlphaFold2 database while still enabling high-quality protein structure prediction.
+We will use the reduced database set up from AF2 which will substantially decreases storage requirements compared to the full AlphaFold2 database. 
 
 # Prerequisites
 
@@ -25,7 +25,7 @@ Before starting, ensure you have access to:
 - Sufficient storage under `/scratch`
 - AlphaFold2 input sequences in FASTA format
 
-Throughout this tutorial, we use the following project directory:
+In this tutorial, we use the following project directory:
 
 ```bash
 /scratch/project_xxxxx/$USER/alphafold2
@@ -33,7 +33,7 @@ Throughout this tutorial, we use the following project directory:
 
 # Step 1: Build the AlphaFold2 Container
 
-The AlphaFold2 container image can be built directly from the Pawsey container registry:
+The AlphaFold2 container image can be built directly from the public container registry:
 
 ```bash
 singularity build \
@@ -112,8 +112,7 @@ export OMP_NUM_THREADS=1
 BIND_DIRS="/pfs,/scratch,/flash,/appl,/usr/lib64/libcxi.so.1,/opt/cray,/var/spool/slurmd"
 set -x
 REF_DIR='/scratch/project_xxxxx/$USER/alphafold2/AF2_reduced_db'
-# Required for stable GPU execution
-export XLA_FLAGS="--xla_gpu_autotune_level=0"
+
 srun singularity exec \
     -B /scratch/project_xxxxx/$USER/alphafold2 \
     -B ${BIND_DIRS} \
@@ -137,6 +136,7 @@ srun singularity exec \
     --hhsearch_binary_path=/opt/hh-suite/bin/hhsearch \
     --hhblits_binary_path=/opt/hh-suite/bin/hhblits
 ```
+Please note that the required resources depend on your input data and for high-throughput data, please do some pilot experiments and scale up gradually.
 
 # Step 5: Submit the Job
 
