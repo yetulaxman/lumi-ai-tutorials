@@ -13,7 +13,7 @@ This tutorial demonstrates how to run AlphaFold2 on LUMI using:
 - Singularity/Apptainer containers
 - GPU-accelerated structure prediction and relaxation
 
-We will use the reduced database set up from AF2 which will substantially decreases storage requirements compared to the full AlphaFold2 database. 
+We will use the reduced database set up from AF2 which will substantially decreases storage requirements compared to the full AlphaFold2 database. Please replace with your own project as needed.
 
 # Prerequisites
 
